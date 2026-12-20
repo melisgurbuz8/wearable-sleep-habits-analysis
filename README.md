@@ -1,136 +1,92 @@
-# 😴 Wearable Data and Sleep
- 
-### *What your tracker can (and can't) tell you about your night*
- 
-**A10 · BA777 Business Analytics Toolbox · Team 10 · Boston University Questrom**
-Kavya · Emily · Melis · Kaiser · Vicky
- 
-🌙 **Live site:** [wearables-sleep.vercel.app](https://wearables-sleep.vercel.app/)
-📊 **All 12 dashboards:** [Tableau Public](https://public.tableau.com/views/BA777_Team10_12_Dashboards/Q1SleepTiming)
-📓 **Full analysis:** [`A10-Wearable-Data-And-Sleep.ipynb`](A10-Wearable-Data-And-Sleep.ipynb)
- 
----
- 
-## 🏃‍♀️ The setup
- 
-We put two very different groups to bed and watched what happened, using their data:
- 
-| | 👟 Everyday Fitbit users | ⚽ Elite athletes |
-|---|---|---|
-| Who | 35 crowd-sourced volunteers | 21 elite female footballers |
-| When | 2 months in 2016 | 17 nights each |
-| Valid data | 1,687 user-days, 410 sleep nights | 302 valid nights |
+# Wearable Data and Sleep
+
+This is a team project I completed with four teammates for BA777 (Business Analytics Toolbox) at Boston University Questrom.
+
+My teammates and I set out to find which daily habits actually change how people sleep, and which of them are worth building a wearable sleep feature around. We cleaned and analyzed two public datasets in BigQuery, answered 12 questions in SQL, and presented the results through Tableau dashboards and a project website.
+
+- **Website:** [wearables-sleep.vercel.app](https://wearables-sleep.vercel.app/)
+- **Dashboards:** [Tableau Public](https://public.tableau.com/views/BA777_Team10_12_Dashboards/Q1SleepTiming)
+- **Analysis:** [`A10-Wearable-Data-And-Sleep.ipynb`](A10-Wearable-Data-And-Sleep.ipynb)
+
+## Data
+
+| | Everyday Fitbit users | Elite athletes |
+| :--- | :--- | :--- |
+| Participants | 35 crowd-sourced volunteers | 21 elite female football players |
+| Period | 2 months in 2016 | 17 nights each |
+| Valid data | 1,687 user-days, 410 sleep nights | 302 nights |
 | Device | Fitbit | REST research wrist sensor |
-| Avg sleep | **434 min** | **496 min** |
- 
-Then we asked **12 questions**, all pointing at the same goal: *which habits are actually worth building a sleep feature around?*
- 
----
- 
-## ⚡ TL;DR: the five things we learned
- 
-☕ **Coffee: it's the dose, not the clock.**
-On days with more caffeine than usual, athletes slept **~52 min less**, and **13 of 17** slept less. Drinking it in the evening mostly just pushed bedtime ~23 min later.
- 
-🏟️ **Big game, short night.**
-Match days cost **~72 min** of sleep compared with the day before a match.
- 
-🌝 **Enough sleep ≠ good timing.**
-Athletes sleep plenty, but the average bedtime is **23:17** and **37%** of nights start after midnight.
- 
-🏋️ **"Work out harder, sleep better"? Not really.**
-Higher-intensity days added only **~9 min** of sleep, and people reacted in opposite directions.
- 
-📝 **The best morning check-in is one question long.**
-After a short night, only *"How well did you sleep?"* moved (**−13%**, 16 of 21 athletes). Fatigue, soreness, readiness and grip strength barely changed.
- 
-🛏️ **Bonus plot twist:** **13 of 35** Fitbit users *never* wore the tracker to bed. You can't track sleep on a device sitting on the nightstand.
- 
----
- 
-## 🧪 Our rule for "is this real?"
- 
-We compared every person **with themselves**, not with an average stranger. A habit earns a **Build** only if:
- 
-> sleep changes by **at least 30 minutes** on average **AND** at least **two-thirds** of people move the same way.
- 
-| Habit or input | Verdict |
-|---|---|
-| ☕ Personal caffeine alert (above *your* usual intake) | ✅ **Build** |
-| 📝 One-question morning check-in | ✅ **Build** |
-| 🏟️ Schedule-aware bedtime plan around big events | 🧪 **Test** |
-| 🛏️ First-night "wear it to bed" prompt | 🧪 **Test** |
-| ⏰ Fixed "no coffee after 2 p.m." rule | ❌ Don't build |
-| 🏋️ "More exercise = more sleep" promises | ❌ Don't build |
-| 📱 Screen-time sleep alerts | ❌ Don't build |
-| 📋 Long onboarding sleep questionnaire | ❌ Don't build |
- 
----
- 
-## 🛠️ How we built it
- 
+| Average sleep | 434 min | 496 min |
+
+Both datasets are public on Zenodo under CC BY 4.0 (52 CSV files in total). See [Data Sources](#data-sources) below.
+
+## Approach
+
+Because the two groups used different devices that define a night differently, we compared sleep length across groups but not sleep efficiency. For most questions, we compared each person with their own usual nights instead of with the group average.
+
+We set a rule in advance for when a habit is strong enough to build a product feature on. Sleep had to change by at least 30 minutes on average, and at least two-thirds of people had to move in the same direction.
+
+**Pipeline:** Zenodo CSVs → Google Cloud Storage → BigQuery (cleaning and analysis) → Tableau Public (12 dashboards) → Vercel (website)
+
+Cleaning steps included:
+- Combining two Fitbit exports and removing the overlapping day
+- Rebuilding missing days from hourly and minute-level records
+- Flagging non-wear days, which made up 14% of Fitbit days
+- Rescaling METs, which the raw data stores multiplied by 10
+- Converting comma-decimal text such as `"32,5"` to numbers, and turning Norwegian, Swedish and Danish free-text comments into flags
+- Matching about 1.02 million 30-second actigraphy readings to the correct athlete and night
+
+## Key Findings
+
+- **Caffeine amount mattered more than timing.** On days with higher-than-usual caffeine, athletes slept about 52 minutes less, and 13 of 17 slept less. Evening caffeine mostly pushed bedtime about 23 minutes later.
+- **Match days cost sleep.** Athletes slept about 72 minutes less on match days than on the day before.
+- **Enough sleep is not the same as good timing.** Athletes slept a lot, but their average bedtime was 23:17 and 37% of nights started after midnight.
+- **Exercise had little effect.** Higher-intensity days added only about 9 minutes of sleep for Fitbit users, and individuals responded in opposite directions.
+- **One check-in question was enough.** After a shorter night, only the self-rated sleep quality question changed noticeably (−13%, 16 of 21 athletes). Fatigue, soreness, readiness and grip strength barely moved.
+- **Reach is a constraint.** 13 of the 35 Fitbit users never wore the tracker to bed.
+
+## Recommendations
+
+| Feature | Decision |
+| :--- | :--- |
+| Personal caffeine alert based on each user's own usual intake | Build |
+| One-question morning check-in | Build |
+| Bedtime plan that adjusts around scheduled events | Test |
+| First-night reminder to wear the device to bed | Test |
+| Fixed "no coffee after 2 p.m." rule | Don't build |
+| "More exercise, more sleep" messaging | Don't build |
+| Screen-time sleep alerts | Don't build |
+| Long onboarding sleep questionnaire | Don't build |
+
+## Limitations
+
+- Both samples are small, so the results are patterns to test rather than firm conclusions.
+- The data is observational and shows association, not causation.
+- The two populations are very different: Fitbit volunteers from 2016 and elite female athletes.
+
+## Repository Structure
+
 ```
- Zenodo (2 open datasets)
-     │  52 CSV files
-     ▼
- Google Cloud Storage
-     │
-     ▼
- BigQuery SQL  ──►  cleaning, 12 questions, cleaned tables
-     │
-     ▼
- Tableau  ──►  12 dashboards + final recommendations
-     │
-     ▼
- Vercel  ──►  the website
+├── A10-Wearable-Data-And-Sleep.ipynb   # Cleaning, Q1–Q12 analysis and conclusions
+├── presentation/
+│   └── BA777_Team10_Wearable_Data_and_Sleep.pptx
+└── README.md
 ```
- 
-Some of the cleaning adventures along the way:
-- 🧩 Stitched two Fitbit exports together and removed the overlapping day
-- 🚫 Flagged and removed non-wear days (14% of Fitbit days)
-- 🔢 Discovered that METs are stored ×10 (no, nobody is running at 120 METs)
-- 🌍 Turned comma decimals like `"32,5"` into numbers and multilingual comments into flags
-- ⌚ Matched ~1.02 million 30-second actigraphy readings to the right athlete and night
- 
----
- 
-## 📁 What's in this repo
- 
-| File | What it is |
-|---|---|
-| `A10-Wearable-Data-And-Sleep.ipynb` | The full notebook: data, cleaning, Q1–Q12, conclusion |
-| `README.md` | You are here 👋 |
- 
----
- 
-## 🔁 Run it yourself
- 
-1. Download both datasets from Zenodo (links below).
-2. Upload the CSVs to a Google Cloud Storage bucket.
-3. Load them into a BigQuery dataset named `athlete_health_data` (give the Fitbit export 1 files a `p1_` prefix).
-4. Open the notebook in Colab, replace the project ID in the `%%bigquery` cells with your own, and **Run all**.
- 
----
- 
-## ⚠️ Read with care
- 
-- **Small samples.** 35 users and 21 athletes. These are patterns to test, not laws of nature.
-- **Linked, not caused.** The data is observational.
-- **Two devices, two definitions of "night."** Compare sleep *length* across groups, not efficiency.
-- **Two very different populations.** Decade-old Fitbit volunteers vs. elite female footballers.
- 
----
- 
-## 📚 Data sources
- 
-- **Fitbit:** Furberg et al. (2016), *Crowd-sourced Fitbit datasets 03.12.2016–05.12.2016*. [zenodo.org/records/53894](https://zenodo.org/records/53894) · CC BY 4.0
-- **REST:** Boeker et al. (2025), *Sleep patterns in elite female football athletes*. [zenodo.org/records/16937033](https://zenodo.org/records/16937033) · CC BY 4.0 (code: MIT)
- 
-## 🤖 AI use
- 
-We used Claude, ChatGPT and Gemini for SQL debugging, documentation and reviews. Every query was rerun and every number was checked by the team. Full details are in Section 8 of the notebook.
- 
----
- 
-<sub>Student project on public data. Not affiliated with Fitbit or Google. Now go to bed. 🌙</sub>
- 
+
+## Reproducing the Analysis
+
+1. Download both datasets from Zenodo.
+2. Upload the CSV files to a Google Cloud Storage bucket.
+3. Load them into a BigQuery dataset named `athlete_health_data`, adding a `p1_` prefix to the Fitbit export 1 files.
+4. Open the notebook in Google Colab, replace the project ID in the `%%bigquery` cells with your own, and run all cells.
+
+## Team
+
+I worked on this project with Kavya, Emily, Kaiser and Vicky. We worked on it together at every stage, from planning the data cleaning through the SQL analysis, the dashboards and the final recommendations.
+
+## Data Sources
+
+- Furberg, R., Brinton, J., Keating, M., & Ortiz, A. (2016). *Crowd-sourced Fitbit datasets 03.12.2016–05.12.2016*. Zenodo. [doi.org/10.5281/zenodo.53894](https://doi.org/10.5281/zenodo.53894)
+- Boeker, M., Thambawita, V., Riegler, M., & Midoglu, C. (2025). *Exploring sleep patterns and influencing factors in elite female football athletes (REST)*. Zenodo. [doi.org/10.5281/zenodo.16937033](https://doi.org/10.5281/zenodo.16937033)
+
+This is a student project using public data. It is not affiliated with Fitbit or Google.
