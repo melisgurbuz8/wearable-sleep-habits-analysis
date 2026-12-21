@@ -92,9 +92,6 @@ Cleaning steps included:
 3. Load them into a BigQuery dataset named `athlete_health_data`, adding a `p1_` prefix to the Fitbit export 1 files.
 4. Open the notebook in Google Colab, replace the project ID in the `%%bigquery` cells with your own, and run all cells.
 
-## Team
-
-I worked on this project with Kavya, Emily, Kaiser and Vicky. We worked on it together at every stage, from planning the data cleaning through the SQL analysis, the dashboards and the final recommendations.
 
 ## Data Sources
 
