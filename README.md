@@ -4,9 +4,21 @@ This is a team project I completed with four teammates for BA777 (Business Analy
 
 My teammates and I set out to find which daily habits actually change how people sleep, and which of them are worth building a wearable sleep feature around. We cleaned and analyzed two public datasets in BigQuery, answered 12 questions in SQL, and presented the results through Tableau dashboards and a project website.
 
-- **Website:** [wearables-sleep.vercel.app](https://wearables-sleep.vercel.app/)
-- **Dashboards:** [Tableau Public](https://public.tableau.com/views/BA777_Team10_12_Dashboards/Q1SleepTiming)
-- **Analysis:** [`A10-Wearable-Data-And-Sleep.ipynb`](A10-Wearable-Data-And-Sleep.ipynb)
+## Explore the Project
+
+**[Visit the project website →](https://wearables-sleep.vercel.app/)**
+
+The website walks through our five main findings with interactive Tableau dashboards and a sleep simulator. All 12 dashboards are on [Tableau Public](https://public.tableau.com/app/profile/melis.gurbuz/viz/BA777_Team10_12_Dashboards/Q1SleepTiming), and the full analysis is in [`A10-Wearable-Data-And-Sleep.ipynb`](A10-Wearable-Data-And-Sleep.ipynb).
+
+### Featured dashboards
+
+**Is higher-than-usual caffeine linked to shorter sleep?** This was the only habit that passed our rule for building a product feature. Click the image to open the interactive version.
+
+[![Q7 caffeine amount dashboard](https://public.tableau.com/static/images/BA/BA777_Team10_12_Dashboards/Q7CaffeineAmount/1.png)](https://public.tableau.com/app/profile/melis.gurbuz/viz/BA777_Team10_12_Dashboards/Q7CaffeineAmount)
+
+**When do elite athletes go to bed and wake up?** Athletes get plenty of sleep, but 37% of their nights start after midnight.
+
+[![Q1 sleep timing dashboard](https://public.tableau.com/static/images/BA/BA777_Team10_12_Dashboards/Q1SleepTiming/1.png)](https://public.tableau.com/app/profile/melis.gurbuz/viz/BA777_Team10_12_Dashboards/Q1SleepTiming)
 
 ## Data
 
