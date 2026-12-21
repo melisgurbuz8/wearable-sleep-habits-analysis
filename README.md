@@ -8,7 +8,7 @@ My teammates and I set out to find which daily habits actually change how people
 
 **[Visit the project website →](https://wearables-sleep.vercel.app/)**
 
-The website walks through our five main findings with interactive Tableau dashboards and a sleep simulator. All 12 dashboards are on [Tableau Public](https://public.tableau.com/app/profile/melis.gurbuz/viz/BA777_Team10_12_Dashboards/Q1SleepTiming), and the full analysis is in [`A10-Wearable-Data-And-Sleep.ipynb`](A10-Wearable-Data-And-Sleep.ipynb).
+The website walks through our five main findings with interactive Tableau dashboards and a sleep simulator. The slides are also available [as a PDF](presentation/BA777_Team10_Wearable_Data_and_Sleep.pdf). All 12 dashboards are on [Tableau Public](https://public.tableau.com/app/profile/melis.gurbuz/viz/BA777_Team10_12_Dashboards/Q1SleepTiming), and the full analysis is in [`A10-Wearable-Data-And-Sleep.ipynb`](A10-Wearable-Data-And-Sleep.ipynb).
 
 ### Featured dashboards
 
@@ -39,6 +39,8 @@ Because the two groups used different devices that define a night differently, w
 We set a rule in advance for when a habit is strong enough to build a product feature on. Sleep had to change by at least 30 minutes on average, and at least two-thirds of people had to move in the same direction.
 
 **Pipeline:** Zenodo CSVs → Google Cloud Storage → BigQuery (cleaning and analysis) → Tableau Public (12 dashboards) → Vercel (website)
+
+**SQL:** every query from the notebook is also saved as a `.sql` file. The [cleaning scripts](sql/cleaning/) build the cleaned tables in order, and each [analysis file](sql/analysis/) answers one of the 12 questions. For example, [`q07_caffeine_amount.sql`](sql/analysis/q07_caffeine_amount.sql) produces the caffeine finding below.
 
 Cleaning steps included:
 - Combining two Fitbit exports and removing the overlapping day
@@ -80,7 +82,11 @@ Cleaning steps included:
 
 ```
 ├── A10-Wearable-Data-And-Sleep.ipynb   # Cleaning, Q1–Q12 analysis and conclusions
+├── sql/
+│   ├── cleaning/                        # 6 scripts that build the cleaned BigQuery tables
+│   └── analysis/                        # One file per question (q01–q12)
 ├── presentation/
+│   ├── BA777_Team10_Wearable_Data_and_Sleep.pdf
 │   └── BA777_Team10_Wearable_Data_and_Sleep.pptx
 └── README.md
 ```
@@ -90,7 +96,7 @@ Cleaning steps included:
 1. Download both datasets from Zenodo.
 2. Upload the CSV files to a Google Cloud Storage bucket.
 3. Load them into a BigQuery dataset named `athlete_health_data`, adding a `p1_` prefix to the Fitbit export 1 files.
-4. Open the notebook in Google Colab, replace the project ID in the `%%bigquery` cells with your own, and run all cells.
+4. Open the notebook in Google Colab, replace the project ID in the `%%bigquery` cells with your own, and run all cells. You can also run the files in `sql/cleaning/` in order, then any file in `sql/analysis/`, directly in the BigQuery console.
 
 
 ## Data Sources
