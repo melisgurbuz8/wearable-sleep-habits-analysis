@@ -1,8 +1,10 @@
 # Wearable Data and Sleep
 
-This is a team project I completed with four teammates for BA777 (Business Analytics Toolbox) at Boston University Questrom.
+> **The problem:** Fitbit tracks every night in detail but gives everyone the same generic sleep tips, so users stop opening the sleep tab. We set out to find which daily habits really change sleep, and which are worth building a product feature around.
 
-My teammates and I set out to find which daily habits actually change how people sleep, and which of them are worth building a wearable sleep feature around. We cleaned and analyzed two public datasets in BigQuery, answered 12 questions in SQL, and presented the results through Tableau dashboards and a project website.
+**Tech:** SQL (BigQuery) · Google Cloud Storage · Tableau Public · Python (Google Colab) · Vercel
+
+This is a team project I completed with four teammates for BA777 (Business Analytics Toolbox) at Boston University Questrom. My teammates and I cleaned and analyzed two public datasets in BigQuery, answered 12 questions in SQL, and presented the results through Tableau dashboards and a project website.
 
 ## Explore the Project
 
