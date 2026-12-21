@@ -1,6 +1,6 @@
 # Wearable Data and Sleep
 
-> **The problem:** Fitbit tracks every night in detail but gives everyone the same generic sleep tips, so users stop opening the sleep tab. We set out to find which daily habits really change sleep, and which are worth building a product feature around.
+**The problem:** Fitbit tracks every night in detail but gives everyone the same generic sleep tips, so users stop opening the sleep tab. We set out to find which daily habits really change sleep, and which are worth building a product feature around.
 
 **Tech:** SQL (BigQuery) · Google Cloud Storage · Tableau Public · Python (Google Colab) · Vercel
 
